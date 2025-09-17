@@ -1,3 +1,4 @@
+#https://github.com/mr-metamorphosis/POC-Deepseek-via-Langchain.git
 import ollama
 
 class MedicalBot:
@@ -12,16 +13,12 @@ class MedicalBot:
         ]
 
     def ask(self, user_input):
-        # Add user message to history
         self.messages.append({"role": "user", "content": user_input})
 
-        # Query Ollama
         response = ollama.chat(model=self.model, messages=self.messages)
 
-        # Extract bot response
         bot_reply = response['message']['content']
 
-        # Add bot response to history
         self.messages.append({"role": "assistant", "content": bot_reply})
 
         return bot_reply
